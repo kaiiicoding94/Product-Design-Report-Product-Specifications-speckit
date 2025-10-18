@@ -1,0 +1,7 @@
+請根據上述 spec/plan/tasks 生成最小可行範例程式骨架與資料夾結構。
+程式重點：
+使用者在 Streamlit 輸入 URL → 呼叫 scraper → 呼叫 inference → 即時顯示結果。
+支援多 URL（以逗號或換行分隔）。
+不使用資料庫、不需 API。
+中文為選配 zh→en 翻譯模組，預設關閉。
+生成對應檔案：app.py、scraper/fetch_url.py、inference/predict.py、inference/optional_zh.py、tests/、config/settings.py。

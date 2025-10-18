@@ -1,0 +1,33 @@
+里程碑：
+M1 擷取與清洗（URL 輸入）：
+　- 使用者輸入一個或多個英文新聞 URL。
+　- newspaper3k 擷取標題與內文，去除 HTML，失敗重試最多 2 次。
+M2 推論模組（英文）：
+　- 將文字丟進 inference.predict()。
+　- 回傳 {label, score} 結果。
+M3 Streamlit 面板：
+　- 前端輸入欄位允許多 URL。
+　- 按下「分析」後顯示表格（標題、情緒、分數）。
+　- 顯示趨勢圖（正面比例變化）。
+　- 不存入資料庫。
+M4 測試與例外處理：
+　- 單元測試（scraper / inference）。
+　- 錯誤重試與逾時跳過。
+　- 在 UI 顯示錯誤摘要。
+M5（選配）中文路徑：
+　- 若偵測中文新聞，呼叫 zh→en 翻譯後再推論。
+
+任務明細（生成以下檔案骨架）：
+config/
+　- settings.py：基本設定（限速、重試、翻譯開關）。
+scraper/
+　- fetch_url.py：以 newspaper3k 擷取文章內容。
+inference/
+　- predict.py：英文情緒推論。
+　- optional_zh.py：中文翻譯（預設關閉）。
+app.py：
+　- Streamlit 主程式，負責輸入/輸出即時顯示。
+tests/
+　- test_scraper.py、test_inference.py。
+.gitignore：
+　- 忽略 .gemini/、.env。

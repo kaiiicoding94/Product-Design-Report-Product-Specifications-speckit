@@ -1,0 +1,43 @@
+方案（URL 即時擷取與情緒分析）：
+1️⃣ 擷取層：
+   
+使用者輸入一個或多個新聞連結（URL）。
+用 newspaper3k 擷取新聞標題與內文。
+遵守 robots.txt 與限速（每秒不超過 1-2 次請求）。
+若失敗，重試最多 2 次並記錄錯誤。
+2️⃣ 抽文層：
+   
+解析 title、summary、content。
+清理 HTML、移除多餘符號、保留來源與發佈時間。
+3️⃣ 推論層：
+   
+封裝 inference.predict(text) → {label, score}。
+預設模型為英文情緒分類（如 FinBERT 或同結構模型）。
+可替換為任意英文情緒分類模型。
+4️⃣ 介面層：
+   
+使用 Streamlit 實作簡單前端。
+提供輸入欄位（支援單一或多個 URL）。
+即時顯示標題、情緒標籤與分數。
+顯示整體趨勢（正面比例上升、下降或中立）。
+5️⃣ 設定與安全：
+   
+用 .env 管理設定（限速、翻譯開關等）。
+.gitignore 忽略 .env、.gemini/。
+6️⃣ 中文選配：
+   
+optional_zh.py 模組提供 zh→en 翻譯。
+預設關閉，可在設定檔開啟。
+中文翻譯完成後再進入相同英文情緒模型。
+
+整體模組：
+scraper.py：負責擷取與抽文。
+inference.py：執行情緒推論（英文）。
+optional_zh.py：中文翻譯選配。
+app.py：Streamlit 主介面。
+config/settings.py：全域設定與選項。
+tests/：單元測試。
+
+整體流程：
+URL → 抽文 → 英文情緒推論 → 結果視覺化。
+（中文輸入時：zh→en → 推論。）

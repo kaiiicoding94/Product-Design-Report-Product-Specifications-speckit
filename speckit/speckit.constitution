@@ -1,0 +1,5 @@
+專案原則：
+僅存取授權來源；遵守網站條款/robots；擷取需限速與重試。
+所有金鑰、cookies、.gemini/ 不入版控（.gitignore）。
+產線與測試可切換（環境變數）。
+評估固定用 accuracy、precision、recall、F1，同一驗證集。
